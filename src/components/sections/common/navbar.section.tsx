@@ -7,7 +7,7 @@ import { gsap } from "@/lib/gsap";
 import type { NavigationLink } from "@/lib/payload/site-settings";
 import { useGSAP } from "@gsap/react";
 import { ChevronDown, ChevronRight, Menu, Phone, X } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -109,7 +109,8 @@ export function NavbarSection({ navigation }: { navigation: NavigationLink[] }) 
                 height={60}
                 src={logo}
                 alt="SS Consultants UK Limited"
-                priority
+                skeleton={false}
+                preload
               />
             </Link>
 
@@ -284,7 +285,7 @@ export function NavbarSection({ navigation }: { navigation: NavigationLink[] }) 
         aria-label="Mobile navigation">
         <div className="flex min-h-18 shrink-0 items-center justify-between border-b border-(--ssc-uk-border-color)">
           <Link href="/" aria-label="SS Consultants home" onClick={closeMenu}>
-            <Image className="h-auto w-[205px] brightness-0 invert" src={logo} alt="SS Consultants UK Limited" />
+            <Image className="h-auto w-[205px] brightness-0 invert" src={logo} alt="SS Consultants UK Limited" skeleton={false} />
           </Link>
           <button
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-(--ssc-uk-border-color) text-foreground transition-colors hover:border-(--ssc-uk-main-highlight-color) hover:text-(--ssc-uk-main-highlight-color)"

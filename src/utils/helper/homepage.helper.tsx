@@ -2,7 +2,7 @@
 
 import { BOILER_BRANDS } from "@/utils/constants/homepage.constants";
 import { Check } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { useEffect, useState } from "react";
 
 export function CheckItem({ children }: { children: string }) {
@@ -39,7 +39,7 @@ export function BrandSet({ hidden = false }: { hidden?: boolean }) {
         <div
           className="flex shrink-0 items-center justify-center reveal-animation"
           key={`${hidden ? "duplicate-" : ""}${name}`}>
-          <Image className="h-15" src={logo} alt={alt} height={spacing} />
+          <Image className="h-15" src={logo} alt={alt} height={spacing} skeleton={false} />
         </div>
       ))}
     </div>

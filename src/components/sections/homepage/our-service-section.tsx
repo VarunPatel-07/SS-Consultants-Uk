@@ -6,7 +6,7 @@ import { COMMON_SCROLL_TRIGGER_ANIMATION } from "@/utils/constants/animation.con
 import { COMMON_BORDER_RADIUS, COMMON_SECTION_PADDING_TOP_BOTTOM } from "@/utils/constants/common.constants";
 import { OurServicesSectionInterface } from "@/utils/interface/data.interface";
 import { useGSAP } from "@gsap/react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -65,6 +65,7 @@ export function OurServiceSection({ data }: { data: OurServicesSectionInterface 
                       alt={imageAlt}
                       width={800}
                       height={600}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     />
                     {badge && (
                       <span className="absolute left-4 top-4 rounded-full bg-(--ssc-uk-cta-button-background) px-4 py-2 text-xs font-bold uppercase text-white font-jakarta">

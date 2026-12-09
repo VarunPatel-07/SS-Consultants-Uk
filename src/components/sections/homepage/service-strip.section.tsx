@@ -1,7 +1,7 @@
 "use client";
 import { HEATING_SERVICES } from "@/utils/constants/homepage.constants";
 import { getServiceBorderClass } from "@/utils/helper/homepage.helper";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 
 export function ServiceStrip() {
   return (
@@ -13,7 +13,7 @@ export function ServiceStrip() {
               className={`flex md:min-h-40 flex-col items-center justify-center gap-4 px-3 py-7 transition-colors hover:bg-(--ssc-uk-service-card-hover-background-color) ${getServiceBorderClass(index)}`}
               href="#contact"
               key={name}>
-              <Image className="h-10 w-10 object-contain" src={icon} alt="" />
+              <Image className="h-10 w-10 object-contain" src={icon} alt="" skeleton={false} />
               <span className="text-center text-base font-semibold tracking-tight text-foreground">{name}</span>
             </a>
           ))}
