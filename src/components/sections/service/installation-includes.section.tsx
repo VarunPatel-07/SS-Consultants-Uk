@@ -5,7 +5,7 @@ import { COMMON_SCROLL_TRIGGER_ANIMATION } from "@/utils/constants/animation.con
 import { COMMON_BORDER_RADIUS, SERVICE_SECTION_PADDING_TOP_BOTTOM } from "@/utils/constants/common.constants";
 import { WhatOurServiceInclude } from "@/utils/interface/data.interface";
 import { useGSAP } from "@gsap/react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -59,7 +59,7 @@ export function InstallationIncludesSection({ data }: { data: WhatOurServiceIncl
               key={title}>
               {image && (
                 <div className="m-2 overflow-hidden rounded md:rounded-lg lg:rounded-xl xl:rounded-2xl">
-                  <Image className="aspect-video h-auto w-full object-cover" src={image} alt={title} width={800} height={450} />
+                  <Image className="aspect-video h-auto w-full object-cover" src={image} alt={title} width={800} height={450} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
                 </div>
               )}
               <div className="flex flex-col items-start justify-start lg:flex-row gap-5 px-6 pb-7 pt-5">

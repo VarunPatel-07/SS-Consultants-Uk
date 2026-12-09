@@ -6,7 +6,7 @@ import { COMMON_SECTION_PADDING_TOP_BOTTOM } from "@/utils/constants/common.cons
 import type { AboutPrinciplesSectionData } from "@/utils/interface/data.interface";
 import { useGSAP } from "@gsap/react";
 import { ShieldCheck } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { useRef } from "react";
 import { twMerge } from "tailwind-merge";
 

@@ -5,7 +5,7 @@ import { RichText } from "@/components/common/RichText";
 import type { HeroInfoItem, HomepageHeroVisual } from "@/lib/payload/homepage";
 import type { HeroSection as HeroSectionData } from "@/utils/interface/data.interface";
 import { CalendarDays, Check, Clock, MapPin, Phone, ShieldCheck, Sparkles, Wrench } from "lucide-react";
-import Image from "next/image";
+import { getImageProps, type ImageProps } from "next/image";
 
 import installingBoilerImage from "@/assets/images/webp/installing-boiler-1700X900.webp";
 import HeroBgAbstract from "@/components/sections/common/heroBgAbstract";
@@ -13,7 +13,7 @@ import { gsap } from "@/lib/gsap";
 import { COMMON_REVEL_ANIMATION } from "@/utils/constants/animation.constant";
 import { COMMON_BORDER_RADIUS } from "@/utils/constants/common.constants";
 import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 const INFO_ICONS = {
   shield: ShieldCheck,
@@ -99,21 +99,10 @@ export function HeroSection({
               )}>
               {(heroImage || data.image) && (
                 <>
-                  <Image
-                    src={heroImage?.src || data.image!.src}
-                    width={540}
-                    height={570}
-                    className="aspect-540/570 w-full object-cover object-center hidden min-[921px]:block"
+                  <HeroPicture
+                    desktopSrc={heroImage?.src || data.image!.src}
+                    mobileSrc={installingBoilerImage}
                     alt={heroImage?.alt || data.image!.alt}
-                    priority
-                  />
-                  <Image
-                    src={installingBoilerImage}
-                    width={1500}
-                    height={600}
-                    className="aspect-1500/600 min-h-75 w-full object-cover object-center block min-[921px]:hidden"
-                    alt={heroImage?.alt || data.image!.alt}
-                    priority
                   />
                 </>
               )}
@@ -185,5 +174,35 @@ export function HeroSection({
         )}
       </div>
     </section>
+  );
+}
+
+/**
+ * Shows the portrait image on desktop and the wide image on mobile. With <picture>, the browser downloads only
+ * the image for the current screen (two hidden/visible <Image>s would preload both). If the optimised image fails,
+ * it falls back to the original file so the visitor never sees alt text.
+ */
+function HeroPicture({ desktopSrc, mobileSrc, alt }: { desktopSrc: ImageProps["src"]; mobileSrc: ImageProps["src"]; alt: string }) {
+  const [useOriginalFile, setUseOriginalFile] = useState(false);
+  const common = { alt, unoptimized: useOriginalFile };
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({ ...common, src: desktopSrc, width: 540, height: 570, sizes: "(min-width: 1024px) 540px, 50vw" });
+  const {
+    props: mobileProps,
+  } = getImageProps({ ...common, src: mobileSrc, width: 1500, height: 600, sizes: "100vw" });
+
+  return (
+    <picture>
+      <source media="(min-width: 921px)" srcSet={desktopSrcSet} />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
+      <img
+        {...mobileProps}
+        loading="eager"
+        fetchPriority="high"
+        className="aspect-1500/600 min-h-75 w-full object-cover object-center min-[921px]:aspect-540/570"
+        onError={() => setUseOriginalFile(true)}
+      />
+    </picture>
   );
 }

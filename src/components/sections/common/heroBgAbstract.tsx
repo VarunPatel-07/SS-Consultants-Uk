@@ -1,5 +1,5 @@
 import BgAbstractImage from "@/assets/images/webp/skyphr-hero-background.webp";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { twMerge } from "tailwind-merge";
 function HeroBgAbstract({ className = "", heroBackGroundGlow }: { className?: string; heroBackGroundGlow?: string }) {
   return (
@@ -11,9 +11,10 @@ function HeroBgAbstract({ className = "", heroBackGroundGlow }: { className?: st
         alt=""
         title=""
         className={twMerge("w-full h-full absolute inset-0 z-10 object-cover opacity-70 pointer-events-none", className)}
+        sizes="100vw"
         loading="eager"
         fetchPriority="high"
-        priority={true}
+        skeleton={false}
       />
       <div
         className={twMerge(

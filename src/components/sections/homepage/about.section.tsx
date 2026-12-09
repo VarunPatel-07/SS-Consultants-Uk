@@ -7,7 +7,7 @@ import { COMMON_BORDER_RADIUS, COMMON_SECTION_PADDING_TOP_BOTTOM } from "@/utils
 import { AboutSectionDataInterface } from "@/utils/interface/data.interface";
 import { useGSAP } from "@gsap/react";
 import { CalendarDays, MapPin, ShieldCheck, Umbrella } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -57,6 +57,7 @@ export function AboutSection({ data }: { data: AboutSectionDataInterface }) {
                 src={data.image.src}
                 width={data.image.width || 900}
                 height={data.image.height || 900}
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 alt={data.image.alt}
                 unoptimized={typeof data.image.src === "string" && /\.svg(?:\?|$)/i.test(data.image.src)}
               />

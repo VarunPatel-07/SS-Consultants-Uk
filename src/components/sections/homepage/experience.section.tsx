@@ -7,7 +7,7 @@ import { COMMON_BORDER_RADIUS, COMMON_SECTION_PADDING_TOP_BOTTOM } from "@/utils
 import { ExperienceSectionData } from "@/utils/interface/data.interface";
 import { useGSAP } from "@gsap/react";
 import { CircleHelp } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { useRef } from "react";
 import "swiper/css";
 import { Autoplay } from "swiper/modules";
@@ -136,6 +136,7 @@ export function ExperienceSection({ data, compact = false }: { data: ExperienceS
                     alt={alt}
                     width={width || 240}
                     height={height || 60}
+                    skeleton={false}
                     unoptimized={typeof logo === "string" && /\.svg(?:\?|$)/i.test(logo)}
                   />
                 </div>

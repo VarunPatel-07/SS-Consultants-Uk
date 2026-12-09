@@ -8,7 +8,7 @@ import { COMMON_BORDER_RADIUS, COMMON_SECTION_PADDING_TOP_BOTTOM } from "@/utils
 import type { ServiceHeroSectionInterface } from "@/utils/interface/data.interface";
 import { useGSAP } from "@gsap/react";
 import { CheckCircle2 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -77,9 +77,10 @@ export function ServiceHeroSection({ service }: { service: ServiceHeroSectionInt
                 )}
                 src={service.heroImage}
                 alt={`Engineer carrying out ${service.label.toLowerCase()}`}
-                priority
+                preload
                 width={650}
                 height={650}
+                sizes="(min-width: 1024px) 50vw, 100vw"
               />
             )}
             <div

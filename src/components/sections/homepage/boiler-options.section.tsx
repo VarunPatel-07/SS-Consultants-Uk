@@ -8,7 +8,7 @@ import { COMMON_SECTION_PADDING_TOP_BOTTOM } from "@/utils/constants/common.cons
 import { BoilerOptionsSectionData } from "@/utils/interface/data.interface";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { useRef, useState } from "react";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -102,6 +102,7 @@ export function BoilerOptionsSection({ data }: { data: BoilerOptionsSectionData 
                       alt={imageAlt || `${name} boiler`}
                       width={800}
                       height={440}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     />
                   </div>
                   <div className="flex flex-1 flex-col px-1 pb-2 pt-4">

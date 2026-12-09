@@ -10,7 +10,7 @@ import { COMMON_BORDER_RADIUS, COMMON_SECTION_PADDING_TOP_BOTTOM } from "@/utils
 import type { WhyChooseUsSectionData } from "@/utils/interface/data.interface";
 import { useGSAP } from "@gsap/react";
 import { CalendarDays, MapPin, ShieldCheck, UserRound, WalletCards } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -48,6 +48,7 @@ export function WhyChooseUsSection({ data }: { data: WhyChooseUsSectionData }) {
             <Image
               className="why-choose-us-reveal h-[430px] w-full object-cover object-center sm:h-[560px] lg:h-[680px]"
               src={whyChooseUsImage}
+              sizes="(min-width: 1024px) 50vw, 100vw"
               alt="SS Consultants heating engineer beside a service van"
             />
           </div>
