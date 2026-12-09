@@ -2,6 +2,7 @@
 
 import logo from "@/assets/images/logo/ss-consultants-logo-iteration-2.png";
 import { getPhoneHref, useSiteSettings } from "@/components/providers/site-settings-provider";
+import { CookiePreferencesButton } from "@/components/sections/common/cookie-consent/cookie-preferences-button";
 import type { NavigationLink } from "@/lib/payload/site-settings";
 import { ChevronDown, Mail, MapPin, Phone } from "lucide-react";
 import Image from "@/components/ui/smart-image";
@@ -83,6 +84,7 @@ export function FooterBarSection() {
               href="/cookie-policy">
               Cookie Policy
             </a>
+            <CookiePreferencesButton className="sm:border-l sm:border-(--ssc-uk-border-color) sm:pl-6 transition-colors hover:text-(--ssc-uk-main-highlight-color)" />
             <a
               className="sm:border-l sm:border-(--ssc-uk-border-color) sm:pl-6 transition-colors hover:text-(--ssc-uk-main-highlight-color)"
               href="/sitemap">

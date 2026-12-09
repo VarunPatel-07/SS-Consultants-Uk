@@ -1,3 +1,4 @@
+import { CookieConsentManager } from "@/components/sections/common/cookie-consent/cookie-consent-manager";
 import { FooterBarSection } from "@/components/sections/common/footerbar.section";
 import { NavbarSection } from "@/components/sections/common/navbar.section";
 import SmoothScrollProvider from "@/components/sections/common/smoothScrollProvider";
@@ -57,6 +58,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <FooterBarSection />
           </SmoothScrollProvider>
         </SiteSettingsProvider>
+        <CookieConsentManager />
       </body>
     </html>
   );
