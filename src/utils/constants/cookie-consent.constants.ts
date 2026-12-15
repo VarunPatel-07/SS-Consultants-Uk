@@ -2,8 +2,8 @@ import type { CookieConsentChoices } from "@/utils/interface/cookie-consent.inte
 
 // Google Tag Manager container (GA4, Microsoft Clarity and any future marketing tags live inside it).
 // It is loaded only after the visitor allows analytics or marketing (PECR: consent before non-essential cookies).
-// Leave NEXT_PUBLIC_GTM_ID empty and nothing optional is ever loaded.
-export const GTM_CONTAINER_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
+// NEXT_PUBLIC_GTM_ID can override it per environment (e.g. a separate container for previews).
+export const GTM_CONTAINER_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TVGK337P";
 
 // First-party, strictly necessary cookie that remembers the visitor's choice (listed in the Cookie Policy)
 export const COOKIE_CONSENT_COOKIE_NAME = "ssc_consent";
